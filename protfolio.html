@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hariharan R | Portfolio</title>
+<meta name="description" content="Portfolio of Hariharan R, a computer science student and Python developer intern.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F6F0E2;
+  --cream-deep:#EFE6D2;
+  --beige:#E2D3B6;
+  --beige-dark:#C9B48C;
+  --ink:#2A251D;
+  --ink-soft:#5E5546;
+  --serif:"Young Serif",Georgia,"Times New Roman",serif;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(246,240,226,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--beige)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+nav .mark{font-family:var(--serif);font-size:19px;text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;font-size:15px}
+nav ul a{text-decoration:none;color:var(--ink-soft);padding:4px 0;border-bottom:1.5px solid transparent}
+nav ul a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+
+/* hero */
+.hero{padding:88px 0 72px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(54px,11vw,112px);line-height:.98;letter-spacing:-.02em;margin-bottom:28px}
+.hero p.lead{max-width:34em;font-size:clamp(18px,2.4vw,21px);color:var(--ink-soft);margin-bottom:32px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;font:500 15px var(--sans);padding:11px 22px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;cursor:pointer;background:transparent;color:var(--ink);transition:background .2s,color .2s}
+.btn.solid{background:var(--ink);color:var(--cream)}
+.btn:hover{background:var(--beige)}
+.btn.solid:hover{background:#463e31}
+.status{margin-top:36px;display:inline-flex;align-items:center;gap:10px;background:var(--beige);padding:7px 16px;border-radius:999px;font-size:14.5px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ink);display:block;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* sections */
+section{padding:56px 0;border-top:1px solid var(--beige-dark)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,36px);line-height:1.15;margin-bottom:32px}
+.grid{display:grid;grid-template-columns:200px 1fr;gap:12px 40px}
+.grid>h2{margin-bottom:0}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.grid>h2{margin-bottom:20px}nav ul{gap:14px;font-size:14px}}
+p+p{margin-top:14px}
+.muted{color:var(--ink-soft)}
+
+/* experience */
+.job{border-bottom:1px solid var(--beige)}
+.job:last-child{border-bottom:0}
+.job summary{list-style:none;cursor:pointer;padding:18px 0;display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.job summary::-webkit-details-marker{display:none}
+.job h3{font:600 18px var(--sans)}
+.job .org{color:var(--ink-soft);font-size:15px}
+.job .when{font-size:14.5px;color:var(--ink-soft);white-space:nowrap}
+.job .when::after{content:"+";display:inline-block;width:22px;margin-left:10px;text-align:center;font-weight:600;border:1.5px solid var(--ink);border-radius:50%;line-height:19px;height:22px;color:var(--ink)}
+.job[open] .when::after{content:"\2212"}
+.job ul{padding:0 0 22px 20px}
+.job li{margin-bottom:8px;font-size:16px}
+.job li::marker{color:var(--beige-dark)}
+
+/* projects */
+.proj{padding:20px 0;border-bottom:1px solid var(--beige)}
+.proj:last-child{border-bottom:0}
+.proj h3{font:600 18px var(--sans);margin-bottom:4px}
+.proj p{font-size:16px;color:var(--ink-soft)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.badge{background:var(--beige);font-size:13.5px;font-weight:500;padding:4px 13px;border-radius:999px}
+.badge.line{background:transparent;border:1.5px solid var(--beige-dark)}
+
+/* skills */
+.skillrow{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:14px 0;border-bottom:1px solid var(--beige);align-items:baseline}
+.skillrow:last-child{border-bottom:0}
+.skillrow b{font-weight:600;font-size:16px}
+.skillrow .badges{margin-top:0}
+@media(max-width:560px){.skillrow{grid-template-columns:1fr}}
+
+/* coding */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.stat{background:var(--cream-deep);border:1.5px solid var(--beige);border-radius:14px;padding:18px 18px 16px}
+.stat strong{display:block;font:400 30px/1.1 var(--serif);margin-bottom:6px}
+.stat span{font-size:14.5px;color:var(--ink-soft)}
+
+/* contact */
+.contact-list{list-style:none}
+.contact-list li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--beige);flex-wrap:wrap}
+.contact-list li:last-child{border-bottom:0}
+.contact-list a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--beige-dark)}
+.contact-list a:hover{text-decoration-color:var(--ink)}
+.copy{font:500 13.5px var(--sans);background:var(--beige);border:0;border-radius:999px;padding:4px 14px;cursor:pointer;color:var(--ink)}
+.copy:hover{background:var(--beige-dark)}
+footer{padding:36px 0 48px;border-top:1px solid var(--beige-dark);font-size:14.5px;color:var(--ink-soft)}
+
+/* one page-load moment */
+.hero h1,.hero .lead,.hero .actions,.hero .status{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero .lead{animation-delay:.12s}.hero .actions{animation-delay:.22s}.hero .status{animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="mark" href="#top">Hariharan R</a>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="wrap">
+      <h1>Hariharan R</h1>
+      <p class="lead">Computer science student who builds with Python, FastAPI and SQL. I have done two internships turning CSV data into working apps and APIs.</p>
+      <div class="actions">
+        <a class="btn solid" href="#contact">Get in touch</a>
+        <a class="btn" href="#projects">See my work</a>
+      </div>
+      <div class="status"><i aria-hidden="true"></i>Open to internships</div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap grid">
+      <h2>About</h2>
+      <div>
+        <p>I am a second-year B.E. Computer Science and Engineering student at St. Joseph's Institute of Technology, Chennai (2024 to 2028).</p>
+        <p class="muted">At GPS Japan Tech I built a CSV validation and upload pipeline, a Django accounts app and a React front end for hotel room PIN uploads. Outside work I practise problem solving on LeetCode, SkillRack, Codeforces and AtCoder.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap grid">
+      <h2>Experience</h2>
+      <div>
+        <details class="job" open>
+          <summary>
+            <div><h3>Python Developer Intern, Summer</h3><div class="org">GPS Japan Tech</div></div>
+            <span class="when">June 2026</span>
+          </summary>
+          <ul>
+            <li>Built the Facility Controller App, a Tkinter desktop application that imports CSV data and validates field datatypes before processing.</li>
+            <li>Designed a validation module for schema and datatype checks, plus an uploader module that pushes validated records to a FastAPI backend.</li>
+            <li>Implemented FastAPI endpoints that receive validated data and save it to the database, forming a CSV-to-DB pipeline.</li>
+            <li>Built a Flutter mobile UI for the accounts entry form.</li>
+            <li>Developed a Hotel Room PIN Management system with React.js and FastAPI, with login, hotel-group selection and CSV validation before upload.</li>
+            <li>Integrated external REST APIs (HTTPX) for authentication and room-PIN management.</li>
+          </ul>
+        </details>
+        <details class="job">
+          <summary>
+            <div><h3>Python Developer Intern, Winter</h3><div class="org">GPS Japan Tech</div></div>
+            <span class="when">Dec 2025 to Jan 2026</span>
+          </summary>
+          <ul>
+            <li>Built a full-stack Accounts Management web app with Django, HTML, CSS and JavaScript, including a data entry module and a reporting page.</li>
+            <li>Implemented data filtering, report generation and CSV export for reporting workflows.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap grid">
+      <h2>Projects</h2>
+      <div>
+        <article class="proj">
+          <h3>Hotel Room PIN Management</h3>
+          <p>A React.js and FastAPI system where users log in, pick a hotel group, validate a CSV of room PINs and upload it through external REST APIs.</p>
+          <div class="badges"><span class="badge">React.js</span><span class="badge">FastAPI</span><span class="badge">REST APIs</span><span class="badge">HTTPX</span></div>
+        </article>
+        <article class="proj">
+          <h3>FastAPI Todo Management API</h3>
+          <p>A RESTful API to create, view, update and delete tasks, with SQLAlchemy and PostgreSQL storage, request validation and structured HTTP error handling.</p>
+          <div class="badges"><span class="badge">Python</span><span class="badge">FastAPI</span><span class="badge">SQLAlchemy</span><span class="badge">PostgreSQL</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap grid">
+      <h2>Skills</h2>
+      <div>
+        <div class="skillrow"><b>Languages</b><div class="badges"><span class="badge">Python</span><span class="badge">Java</span></div></div>
+        <div class="skillrow"><b>Web</b><div class="badges"><span class="badge">FastAPI</span><span class="badge">React.js</span><span class="badge">Django (Basic)</span><span class="badge">REST APIs</span><span class="badge">HTTPX</span><span class="badge">HTML</span><span class="badge">CSS</span><span class="badge">Tkinter</span></div></div>
+        <div class="skillrow"><b>Databases</b><div class="badges"><span class="badge">MySQL</span><span class="badge">PostgreSQL</span></div></div>
+        <div class="skillrow"><b>Libraries</b><div class="badges"><span class="badge">Pandas</span><span class="badge">NumPy</span></div></div>
+        <div class="skillrow"><b>Cloud and automation</b><div class="badges"><span class="badge">AWS (IAM, S3, EC2)</span><span class="badge">N8N</span><span class="badge">Git</span></div></div>
+        <div class="skillrow"><b>Tools</b><div class="badges"><span class="badge">Power BI</span><span class="badge">GitHub</span></div></div>
+        <div class="skillrow"><b>Certificates</b><div class="badges"><span class="badge line">Python for Data Science (NPTEL)</span><span class="badge line">Database Management System (NPTEL)</span><span class="badge line">Power BI (Microsoft Learn)</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="coding">
+    <div class="wrap grid">
+      <h2>Problem solving</h2>
+      <div class="stats">
+        <div class="stat"><strong>2,100+</strong><span>SkillRack problems</span></div>
+        <div class="stat"><strong>400+</strong><span>LeetCode problems, top 40 percentile in contests</span></div>
+        <div class="stat"><strong>870</strong><span>Codeforces rating (Newbie)</span></div>
+        <div class="stat"><strong>500+</strong><span>AtCoder rating (Brown)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap grid">
+      <h2>Contact</h2>
+      <ul class="contact-list">
+        <li><span>Email</span><span><a href="mailto:hariharankaraikal2007@gmail.com" id="email">hariharankaraikal2007@gmail.com</a> <button class="copy" type="button" data-copy="hariharankaraikal2007@gmail.com">Copy</button></span></li>
+        <li><span>Phone</span><span><a href="tel:+917598150712">7598150712</a></span></li>
+        <!-- Replace the # below with your real profile links -->
+        <li><span>LinkedIn</span><a href="#" target="_blank" rel="noopener">Hariharan Rengamoorthi</a></li>
+        <li><span>GitHub</span><a href="#" target="_blank" rel="noopener">Hariharan Rengamoorthi</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Hariharan R, Chennai, India</div>
+</footer>
+
+<script>
+  // Copy email to clipboard and confirm on the button itself
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var done = function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else {
+        var t = document.createElement('textarea');
+        t.value = text; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(t); done();
+      }
+    });
+  });
+</script>
+</body>
+</html>
